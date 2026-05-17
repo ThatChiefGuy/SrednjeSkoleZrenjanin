@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ school.name }}</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 0 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* 🔷 SCHOOL CARD */
+    .school-card {
+        background: #2c3e50;
+        color: white;
+        border-radius: 15px;
+        padding: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start; /* 🔥 bitno */
+        gap: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .school-left {
+        flex: 2;
+    }
+
+    .school-name {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .school-desc {
+        font-size: 14px;
+        color: #ddd;
+        line-height: 1.4;
+    }
+
+    .school-right {
+        background: rgba(255,255,255,0.1);
+        padding: 15px;
+        border-radius: 10px;
+
+        width: fit-content;
+        max-width: 280px;
+    }
+
+    .school-right div {
+        margin-bottom: 10px;
+        font-size: 13px;
+        word-break: break-word; /* 🔥 da linkovi ne pucaju layout */
+    }
+
+    .school-right a {
+        color: #1abc9c;
+        text-decoration: none;
+    }
+
+    .school-right a:hover {
+        text-decoration: underline;
+    }
+
+    /* 🔹 MAJOR CARDS */
+    .major-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.2s;
+    }
+
+    .major-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        cursor: pointer;
+    }
+
+    .left {
+        max-width: 70%;
+    }
+
+    .major-name {
+        font-weight: bold;
+        font-size: 17px;
+        margin-bottom: 5px;
+    }
+
+    .major-desc {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .duration {
+        background: #3498db;
+        color: white;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .back {
+        text-align: center;
+        margin: 10px 0 20px;
+        display: block;
+        color: #2c3e50;
+        text-decoration: none;
+    }
+    .right-box {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+    }
+    .points {
+        background: #e67e22;
+        color: white;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* 📱 MOBILE */
+    @media (max-width: 600px) {
+
+        .school-card {
+            flex-direction: column;
+        }
+
+        .school-name {
+            font-size: 20px;
+        }
+
+        .school-desc {
+            font-size: 13px;
+        }
+
+        .school-right {
+            width: 100%;
+            max-width: 85%;
+        }
+
+        .school-right div {
+            font-size: 12px;
+        }
+
+        .major-card {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .left {
+            max-width: 100%;
+        }
+
+        .right-box {
+            align-self: flex-end;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <!-- 🔷 SCHOOL INFO -->
+    <div class="school-card">
+
+        <!-- LEVO -->
+        <div class="school-left">
+            <div class="school-name">{{ school.name }}</div>
+
+            <div class="school-desc">
+                {{ school.description|default:"Nema opisa." }}
+            </div>
+        </div>
+
+        <!-- DESNO -->
+        <div class="school-right">
+            <div>{{ school.address }}</div>
+            <div>{{ school.contact }}</div>
+
+            {% if school.website %}
+                <div>
+                    <a href="{{ school.website }}" target="_blank">
+                        {{ school.website }}
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- 🔹 MAJORS -->
+    {% for major in majors %}
+        <div class="major-card">
+            <div class="left">
+                <div class="major-name">{{ major.name }}</div>
+                <div class="major-desc">
+                    {{ major.description|default:"Nema opisa." }}
+                </div>
+            </div>
+
+            <div class="right-box">
+                <div class="duration">
+                    {{ major.duration }} god
+                </div>
+                {% if major.points_last_year %}
+                    <div class="points">
+                        {{ major.points_last_year }} bod
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    {% endfor %}
+
+</div>
+
+<a href="/" class="back">← Nazad na škole</a>
+
+{% endblock %}
